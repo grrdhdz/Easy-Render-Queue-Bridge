@@ -19,12 +19,12 @@ Blender is a trademark of Blender Foundation.
 4. Select the downloaded ZIP.
 5. Enable Easy Render Queue Bridge if Blender does not enable it automatically.
 
-After installation, the panel appears in the 3D View sidebar under Render Queue.
+After installation, the panel appears in the 3D View sidebar under Easy Render Queue.
 
 ## Usage
 
 1. Open and save a `.blend` project.
-2. Open the Render Queue panel in Blender's 3D View sidebar.
+2. Open the Easy Render Queue panel in Blender's 3D View sidebar.
 3. Click Check Render Queue to verify that the desktop app API is available.
 4. Choose Queue Only or Queue and Start.
 5. Choose scene and camera options.
@@ -42,6 +42,12 @@ The add-on discovers Render Queue from app-data files written by the desktop app
 - Windows: `%APPDATA%\Render Queue\api-token.json`
 
 Protected API calls use bearer-token authorization. The add-on does not display or log the token.
+
+## Security and Privacy
+
+Easy Render Queue Bridge communicates with the Render Queue desktop app through the local API published by that app. It does not contact external services.
+
+The add-on reads only the local status and token files written by Render Queue, then sends the current `.blend` file path to the local API when you click Send to Render Queue. It does not upload project files itself and does not display or log bearer tokens.
 
 Supported endpoints:
 
