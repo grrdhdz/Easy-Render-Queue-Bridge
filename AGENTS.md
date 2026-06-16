@@ -184,28 +184,28 @@ Recommended macOS/Linux packaging command from this repo root:
 
 ```bash
 mkdir -p dist
-rm -f dist/easy-render-queue-bridge-0.1.0.zip dist/easy-render-queue-bridge-0.1.0.zip.sha256
-zip -X -q dist/easy-render-queue-bridge-0.1.0.zip __init__.py blender_manifest.toml LICENSE README.md
-shasum -a 256 dist/easy-render-queue-bridge-0.1.0.zip > dist/easy-render-queue-bridge-0.1.0.zip.sha256
+rm -f dist/easy-render-queue-bridge-1.0.0.zip dist/easy-render-queue-bridge-1.0.0.zip.sha256
+zip -X -q dist/easy-render-queue-bridge-1.0.0.zip __init__.py blender_manifest.toml LICENSE README.md
+shasum -a 256 dist/easy-render-queue-bridge-1.0.0.zip > dist/easy-render-queue-bridge-1.0.0.zip.sha256
 ```
 
 Recommended Windows PowerShell packaging command from this repo root:
 
 ```powershell
 New-Item -ItemType Directory -Force dist | Out-Null
-Remove-Item -Force dist/easy-render-queue-bridge-0.1.0.zip, dist/easy-render-queue-bridge-0.1.0.zip.sha256 -ErrorAction SilentlyContinue
-Compress-Archive -Path __init__.py, blender_manifest.toml, LICENSE, README.md -DestinationPath dist/easy-render-queue-bridge-0.1.0.zip -Force
-Get-FileHash dist/easy-render-queue-bridge-0.1.0.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  easy-render-queue-bridge-0.1.0.zip" } | Set-Content dist/easy-render-queue-bridge-0.1.0.zip.sha256
+Remove-Item -Force dist/easy-render-queue-bridge-1.0.0.zip, dist/easy-render-queue-bridge-1.0.0.zip.sha256 -ErrorAction SilentlyContinue
+Compress-Archive -Path __init__.py, blender_manifest.toml, LICENSE, README.md -DestinationPath dist/easy-render-queue-bridge-1.0.0.zip -Force
+Get-FileHash dist/easy-render-queue-bridge-1.0.0.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  easy-render-queue-bridge-1.0.0.zip" } | Set-Content dist/easy-render-queue-bridge-1.0.0.zip.sha256
 ```
 
-Update `0.1.0` to match `blender_manifest.toml` for every release.
+Update `1.0.0` to match `blender_manifest.toml` for every release.
 
 ## Packaging Validation
 
 After generating the ZIP:
 
 ```bash
-unzip -l dist/easy-render-queue-bridge-0.1.0.zip
+unzip -l dist/easy-render-queue-bridge-1.0.0.zip
 ```
 
 Confirm the archive root contains `blender_manifest.toml` and `__init__.py` directly. They must not be nested inside another folder unless Blender's current extension installer explicitly requires that packaging layout.

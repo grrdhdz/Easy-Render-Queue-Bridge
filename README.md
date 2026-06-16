@@ -61,17 +61,17 @@ Package only the Blender extension files:
 
 ```bash
 mkdir -p dist
-rm -f dist/easy-render-queue-bridge-0.1.0.zip dist/easy-render-queue-bridge-0.1.0.zip.sha256
-zip -X -q dist/easy-render-queue-bridge-0.1.0.zip __init__.py blender_manifest.toml LICENSE README.md
-shasum -a 256 dist/easy-render-queue-bridge-0.1.0.zip > dist/easy-render-queue-bridge-0.1.0.zip.sha256
+rm -f dist/easy-render-queue-bridge-1.0.0.zip dist/easy-render-queue-bridge-1.0.0.zip.sha256
+zip -X -q dist/easy-render-queue-bridge-1.0.0.zip __init__.py blender_manifest.toml LICENSE README.md
+shasum -a 256 dist/easy-render-queue-bridge-1.0.0.zip > dist/easy-render-queue-bridge-1.0.0.zip.sha256
 ```
 
-Update `0.1.0` to match `version` in `blender_manifest.toml` for each release.
+Update `1.0.0` to match `version` in `blender_manifest.toml` for each release.
 
 Validate the ZIP layout before publishing:
 
 ```bash
-unzip -l dist/easy-render-queue-bridge-0.1.0.zip
+unzip -l dist/easy-render-queue-bridge-1.0.0.zip
 ```
 
 The archive root must contain `__init__.py` and `blender_manifest.toml` directly.

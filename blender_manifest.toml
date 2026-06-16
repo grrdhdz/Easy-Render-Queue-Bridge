@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "easy_render_queue_bridge"
-version = "0.1.0"
+version = "1.0.0"
 name = "Easy Render Queue Bridge"
 tagline = "Send the current Blender project to Render Queue"
 maintainer = "Render Queue"
